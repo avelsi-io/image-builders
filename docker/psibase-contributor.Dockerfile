@@ -59,7 +59,7 @@ RUN softhsm2-util --init-token --slot 0 --label "psibase SoftHSM" --pin ${SOFTHS
 ENV PSINODE_PATH=/root/psibase
 RUN mkdir -p ${PSINODE_PATH}    \
     && cd ${PSINODE_PATH}       \
-    && git clone https://github.com/gofractally/psibase.git . \
+    && git clone https://github.com/avelsi-io/psibase.git . \
     && git submodule update --init --recursive
 
 # Copy in tool config
@@ -110,7 +110,7 @@ ENV WASM_PACK_CACHE=${PSINODE_PATH}/.caches/wasm-pack
 
 LABEL org.opencontainers.image.title="psibase-contributor"
 LABEL org.opencontainers.image.description="Psibase development environment"
-LABEL org.opencontainers.image.vendor="Fractally"
-LABEL org.opencontainers.image.url="https://github.com/gofractally/image-builders/pkgs/container/psibase-contributor"
-LABEL org.opencontainers.image.documentation="https://github.com/gofractally/image-builders"
-LABEL org.opencontainers.image.source="https://github.com/gofractally/image-builders"
+LABEL org.opencontainers.image.vendor="Avelsi"
+LABEL org.opencontainers.image.url="https://github.com/avelsi-io/image-builders/pkgs/container/psibase-contributor"
+LABEL org.opencontainers.image.documentation="https://github.com/avelsi-io/image-builders"
+LABEL org.opencontainers.image.source="https://github.com/avelsi-io/image-builders"

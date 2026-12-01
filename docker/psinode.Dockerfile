@@ -50,10 +50,10 @@ ENV PATH=$PSIDK_HOME/bin:$PATH
 
 LABEL org.opencontainers.image.title="psinode"
 LABEL org.opencontainers.image.description="Containers using this image will run psinode"
-LABEL org.opencontainers.image.vendor="Fractally"
-LABEL org.opencontainers.image.url="https://github.com/gofractally/image-builders/pkgs/container/psinode"
-LABEL org.opencontainers.image.documentation="https://github.com/gofractally/image-builders"
-LABEL org.opencontainers.image.source="https://github.com/gofractally/image-builders"
+LABEL org.opencontainers.image.vendor="Avelsi"
+LABEL org.opencontainers.image.url="https://github.com/avelsi-io/image-builders/pkgs/container/psinode"
+LABEL org.opencontainers.image.documentation="https://github.com/avelsi-io/image-builders"
+LABEL org.opencontainers.image.source="https://github.com/avelsi-io/image-builders"
 
 WORKDIR $PSINODE_PATH
 CMD ip route | awk '/default/ { print $3 }' > /tmp/host_ip && export HOST_IP=$(cat /tmp/host_ip) && psinode psinode_db

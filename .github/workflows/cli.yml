@@ -24,7 +24,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION: ${{ github.event.inputs.version }}
-        run: gh release download "$VERSION" -R gofractally/psibase -p psidk-ubuntu-2204.tar.gz
+        run: gh release download "$VERSION" -R ${{ github.repository_owner }}/psibase -p psidk-ubuntu-2204.tar.gz
 
       - name: Download run artifact
         if: ${{ github.event.inputs.psidk_run_id != '' }}
@@ -36,7 +36,7 @@ jobs:
             echo "::error::Secret PSIBASE_ARTIFACT_TOKEN is not set; it is required to download psibase run artifacts"
             exit 1
           fi
-          gh run download "$RUN_ID" -R gofractally/psibase -n psidk-ubuntu-2204
+          gh run download "$RUN_ID" -R ${{ github.repository_owner }}/psibase -n psidk-ubuntu-2204
 
       - name: Upload psidk for image builds
         uses: actions/upload-artifact@v4
@@ -89,8 +89,8 @@ jobs:
       - name: Set TOOL_CONFIG version
         id: tool_cfg_img
         run: |
-          latest_tag=$(./.github/scripts/latest-tag.sh "gofractally/tool-config")
-          echo "TOOL_CONFIG_IMAGE=ghcr.io/gofractally/tool-config:${latest_tag}" >> $GITHUB_OUTPUT
+          latest_tag=$(./.github/scripts/latest-tag.sh "${{ github.repository_owner }}/tool-config")
+          echo "TOOL_CONFIG_IMAGE=ghcr.io/${{ github.repository_owner }}/tool-config:${latest_tag}" >> $GITHUB_OUTPUT
 
       - name: Build & Publish Image
         uses: docker/build-push-action@v5
@@ -242,8 +242,8 @@ jobs:
       - name: Set TOOL_CONFIG version
         id: tool_cfg_img
         run: |
-          latest_tag=$(./.github/scripts/latest-tag.sh "gofractally/tool-config")
-          echo "TOOL_CONFIG_IMAGE=ghcr.io/gofractally/tool-config:${latest_tag}" >> $GITHUB_OUTPUT
+          latest_tag=$(./.github/scripts/latest-tag.sh "${{ github.repository_owner }}/tool-config")
+          echo "TOOL_CONFIG_IMAGE=ghcr.io/${{ github.repository_owner }}/tool-config:${latest_tag}" >> $GITHUB_OUTPUT
 
       - name: Build psinode image
         uses: docker/build-push-action@v5
