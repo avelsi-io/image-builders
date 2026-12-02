@@ -64,7 +64,7 @@ This reusable workflow generates the builder images, which are environments capa
 
 ## `contributor.yml`
 
-This reusable workflow generates the `psibase-contributor` image, which is used by the [psibase-contributor](https://github.com/gofractally/psibase-contributor/blob/main/.devcontainer/docker-compose.yml#L4) tool. It not only encapsulates an environment allowing one to build psibase from source, but it also includes the configs in the [tool-config](#tool-configyml) image, and additional build tools, to simplify the process of setting up a core psibase development environment.
+This reusable workflow generates the `psibase-contributor` image, which is used by the [psibase-contributor](https://github.com/avelsi-io/psibase-contributor/blob/main/.devcontainer/docker-compose.yml#L4) tool. It not only encapsulates an environment allowing one to build psibase from source, but it also includes the configs in the [tool-config](#tool-configyml) image, and additional build tools, to simplify the process of setting up a core psibase development environment.
 
 ### Input variables
 

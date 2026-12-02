@@ -33,7 +33,7 @@ This image is used to run [psinode](https://docs.psibase.io/run-infrastructure/c
 If using this image to run psinode on your local machine, you can run it with:
 
 ```
-docker run --rm --name psinode -p 8080:8080 --network psinode_network ghcr.io/gofractally/psinode:VERSION
+docker run --rm --name psinode -p 8080:8080 --network psinode_network ghcr.io/avelsi-io/psinode:VERSION
 ```
 
 > Note: Creating and using a custom docker network simply makes it easier to connect to the psinode container from other docker containers. This is helpful, for example, if you plan to interact with the container from a separate `psibase` container. If you only intend to interact with the container over TCP in the browser, then you don't need to use a custom docker network.
@@ -56,7 +56,7 @@ This image is used to run [psibase](https://docs.psibase.io/run-infrastructure/c
 If you're using this tool to run commands on a `psinode` instance you started in a local docker container, you should run this image on the same custom docker network to allow you to connect to it using its container name. For example, the following is what the boot command would look like if `psinode_network` is the name of the custom docker network created for and used by the psinode container:
 
 ```
-docker run --rm --network psinode_network ghcr.io/gofractally/psibase:PSINODE_VERSION -a http://PSINODE_CONTAINER_NAME:8080 boot -p myproducer
+docker run --rm --network psinode_network ghcr.io/avelsi-io/psibase:PSINODE_VERSION -a http://PSINODE_CONTAINER_NAME:8080 boot -p myproducer
 ```
 
 > Note: Ensure that the version of the Psibase image you use matches the version of the Psinode image. Different versions may be incompatible in unpredictable ways that could cause silent failures/bugs.
